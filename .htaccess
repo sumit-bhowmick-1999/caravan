@@ -1,0 +1,14 @@
+# Enable Rewrite Engine
+RewriteEngine On
+
+# 1️⃣ Redirect www to non-www
+RewriteCond %{HTTP_HOST} ^www\.caravaneventmanagement\.com [NC]
+RewriteRule ^(.*)$ https://caravaneventmanagement.com/$1 [R=301,L]
+
+# 2️⃣ Force HTTPS
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://caravaneventmanagement.com/$1 [R=301,L]
+
+# 3️⃣ Redirect index.html to root
+RewriteCond %{THE_REQUEST} /index\.html [NC]
+RewriteRule ^index\.html$ https://caravaneventmanagement.com/ [R=301,L]

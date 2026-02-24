@@ -1,0 +1,123 @@
+google analytics:
+
+Stream ID
+13370086353
+Measurement Id
+G-CZMKX9GYHD
+
+online db creds:
+$conn = new mysqli("localhost","caravan","L5jzPo??vwacDm96","biratich_caravan");
+
+
+-----------------------------------------------------------------------------------
+ CARAVAN LIVE WEBSITE-->
+https://www.caravaneventmanagement.com
+(domain+hosting) expiry date 24/11/2026
+after expire renew domain
+and server add to birati child care (exp date- 31/7/2028)
+
+* for winter carnival booking work-
+work pending (videos change)
+
+
+contact form submit to spreadsheet:
+web app url-   https://script.google.com/macros/s/AKfycbwXwZNDmgsxGP355rDGtHZYTe8wJLe6Erx0iUlkhi-_XUoxUU1AJRrIQ7sDnVpVucw/exec
+view submissions- https://docs.google.com/spreadsheets/d/1is3HJA2ZF5LWGaDmFgtAzbAxb1_f4sAlQhgCzE6q2yw/edit?usp=sharing
+
+winter carnival form submit to spreadsheet:
+web app url-   https://script.google.com/macros/s/AKfycbyiljdY08gnsmExzc2H0zjG2wVY9QrftBGw9UXjCNOdknPc8-FD41NKaD4MOVUZkgdv/exec
+view submissions- https://docs.google.com/spreadsheets/d/1-8TnKC8QxKq6U8kOII4ky3-xsMNJkXPExWhxPk2X_XI/edit?usp=sharing
+
+
+
+server login link: manage.infosky.co.in
+id: sumitbhowmick58@gmail.com
+password: Fb1TOxoEdc4y
+
+domain control panel link-
+http://info461734.myorderbox.com/customer
+username: sumitbhowmick58@gmail.com
+password: fQ@R520#tjg8{}v
+
+
+
+***index page contact form submit to spreadsheet----
+->appscript code:
+
+const sheetName = 'Sheet1';
+const scriptProp = PropertiesService.getScriptProperties();
+
+function initialSetup() {
+  const activeSpreadsheet = SpreadsheetApp.getActiveSpreadsheet();
+  scriptProp.setProperty('key', activeSpreadsheet.getId());
+}
+
+function doPost(e) {
+  const lock = LockService.getScriptLock();
+  lock.tryLock(10000);
+
+  try {
+    const doc = SpreadsheetApp.openById(scriptProp.getProperty('key'));
+    const sheet = doc.getSheetByName(sheetName);
+    const headers = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0];
+    const nextRow = sheet.getLastRow() + 1;
+
+    const newRow = headers.map(function(header) {
+      return header === 'Date' ? new Date() : e.parameter[header];
+    });
+
+    sheet.getRange(nextRow, 1, 1, newRow.length).setValues([newRow]);
+
+    return ContentService
+      .createTextOutput(JSON.stringify({ result: 'success', row: nextRow }))
+      .setMimeType(ContentService.MimeType.JSON);
+
+  } catch (err) {
+    return ContentService
+      .createTextOutput(JSON.stringify({ result: 'error', error: err }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+
+
+-----------------------------------------
+
+2. CARAVAN BUSINESS MAIL-->
+
+web mail login link-
+https://webmail.caravaneventmanagement.com/ 
+recovery mail caravansumit@gmail.com
+
+id: contact@caravaneventmanagement.com 
+password- 00@8Y3guj
+
+id: info@caravaneventmanagement.com
+password- 35z0S3go@
+
+web mail ids-
+contact@caravaneventmanagement.com
+info@caravaneventmanagement.com
+-----------------------------------------
+
+3. CARAVAN VENDOR REGSITRATION-->
+
+react js + firebase console project- (attach mail- sumitwebdev2025@gmail.com)
+
+admin link- (password-admin)
+https://caravan-10106.web.app/admin
+https://caravan-event-27971.web.app/admin
+
+client link-
+https://caravan-10106.web.app/admin
+https://caravan-event-27971.web.app/admin
+-------------------------------------------
+
+
+
+
+
+
+

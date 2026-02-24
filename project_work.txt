@@ -1,0 +1,6 @@
+PENDING WORK-
+
+* service caregory total 6 pages integration (moment, manpower, entertainment links making)
+* text replacement 
+* view more button connections
+
