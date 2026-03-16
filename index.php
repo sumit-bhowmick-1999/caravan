@@ -37,7 +37,7 @@ $tracker = new VisitTracker(DB_HOST, DB_USER, DB_PASS, DB_NAME);
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
 
-<link rel="stylesheet" href="css/navbar.css">
+
 <link rel="stylesheet" href="css/hero-video.css">
 <link rel="stylesheet" href="css/home-service.css">
 <link rel="stylesheet" href="css/about.css">
@@ -92,6 +92,228 @@ $tracker = new VisitTracker(DB_HOST, DB_USER, DB_PASS, DB_NAME);
   </style>
 
 
+<style>
+
+/* RESET */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, sans-serif;
+}
+
+/* HERO SECTION */
+
+.hero{
+position:relative;
+width:100%;
+height:100vh;
+overflow:hidden;
+background:black;
+}
+
+/* BACKGROUND VIDEO */
+
+.bg-video{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+/* DARK OVERLAY */
+
+.overlay{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.55);
+}
+
+/* NAVBAR */
+
+.navbar{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:25px 60px;
+z-index:10;
+}
+
+/* LOGO */
+
+.logo img{
+height:90px;
+}
+
+/* NAV MENU */
+
+.nav-menu{
+list-style:none;
+display:flex;
+gap:15px;
+}
+
+.nav-menu li a{
+text-decoration:none;
+background:#272626;
+padding:9px 18px;
+border-radius:8px;
+color:#fff;
+font-size:13px;
+font-weight:bold;
+transition:0.3s;
+}
+
+.nav-menu li a:hover{
+background:#6d6b69;
+}
+
+/* HAMBURGER */
+
+.hamburger{
+display:none;
+flex-direction:column;
+gap:6px;
+cursor:pointer;
+}
+
+.hamburger span{
+width:28px;
+height:3px;
+background:white;
+border-radius:3px;
+transition:0.3s;
+}
+
+/* HAMBURGER TO CROSS */
+
+.hamburger.active span:nth-child(1){
+transform:rotate(45deg) translate(5px,5px);
+}
+
+.hamburger.active span:nth-child(2){
+opacity:0;
+}
+
+.hamburger.active span:nth-child(3){
+transform:rotate(-45deg) translate(6px,-6px);
+}
+
+/* HERO CONTENT */
+
+.hero-content{
+position:absolute;
+top:80%;
+left:50%;
+transform:translate(-50%,-50%);
+text-align:center;
+color:white;
+width:90%;
+z-index:5;
+}
+
+.hero-content h1{
+font-size:55px;
+letter-spacing:2px;
+margin-bottom:10px;
+}
+
+.subtitle{
+font-size:20px;
+opacity:0.9;
+margin-bottom:15px;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media(max-width:768px){
+
+.navbar{
+padding:18px 20px;
+}
+
+.logo img{
+height:65px;
+}
+
+/* show hamburger */
+
+.hamburger{
+display:flex;
+}
+
+/* MOBILE MENU */
+
+.nav-menu{
+position:absolute;
+top:90px;
+right:0;
+width:100%;
+background:rgba(0,0,0,0.95);
+backdrop-filter:blur(6px);
+flex-direction:column;
+align-items:center;
+padding:25px 0;
+gap:18px;
+
+opacity:0;
+transform:translateY(-20px);
+pointer-events:none;
+transition:all 0.35s ease;
+}
+
+/* ACTIVE MENU */
+
+.nav-menu.active{
+opacity:1;
+transform:translateY(0);
+pointer-events:auto;
+}
+
+/* MENU LINKS */
+
+.nav-menu li{
+width:100%;
+text-align:center;
+}
+
+.nav-menu li a{
+display:block;
+width:80%;
+margin:auto;
+padding:12px;
+font-size:15px;
+border-radius:8px;
+background:#1e1e1e;
+transition:0.3s;
+}
+
+.nav-menu li a:hover{
+background:#444;
+transform:scale(1.05);
+}
+
+.hero-content h1{
+font-size:32px;
+}
+
+.subtitle{
+font-size:16px;
+}
+
+}
+
+</style>
 
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-CZMKX9GYHD"></script>
 <script>
@@ -109,128 +331,91 @@ $tracker = new VisitTracker(DB_HOST, DB_USER, DB_PASS, DB_NAME);
 
   <main>
   
-<section class="video-hero">
+<section class="hero">
 
-  <div class="video-wrapper">
-  <video autoplay muted loop playsinline class="hero-video-bg"  >
-    <source src="images/you.mp4" type="video/mp4">
-  </video>
+<!-- Background Video -->
 
-  <video autoplay muted loop playsinline class="hero-video"  >
-    <source src="images/you.mp4" type="video/mp4">
-  </video>
+<video autoplay muted loop playsinline class="bg-video">
+<source src="images/bg-video.mp4" type="video/mp4">
+</video>
+
+<div class="overlay"></div>
+
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+<div class="logo">
+<img src="images/new-logo.png">
 </div>
 
+<!-- HAMBURGER -->
 
-  <!-- Overlay Container -->
-  <div class="video-overlay">
+<div class="hamburger" id="hamburger" onclick="toggleMenu()">
+<span></span>
+<span></span>
+<span></span>
+</div>
 
-    <!-- ✅ Navbar placed at top inside overlay -->
-    <nav class="navbar" role="navigation" aria-label="Main Navigation"
-         style="position:absolute; top:0; left:0; width:100%; display:flex; justify-content:space-between; align-items:center; padding:10px 20px; box-sizing:border-box; z-index:5;">
-      
-      <a href="#" class="brand" 
-      style="display:flex; align-items:center; gap:6px; text-decoration:none;">
-      <img src="images/icon.png" alt="Logo" 
-        style="width:270px; height:auto; max-width:22vw; min-width:28px;">
-    </a>
+<ul class="nav-menu" id="navMenu">
 
+<li><a href="index.php">Home</a></li>
+<li><a href="#services">Our Services</a></li>
+<li><a href="#about">About Us</a></li>
+<li><a href="#galleryGrid">Our Events</a></li>
+<li><a href="#contact">Contact</a></li>
 
-      <button class="nav-toggle" aria-expanded="false" aria-label="Toggle navigation"
-              style="background:none; border:none; color:white; font-size:22px; cursor:pointer;">☰</button>
+</ul>
 
-      <ul class="nav-links" 
-          style="list-style:none; display:flex; gap:10px; margin:0; padding:0; align-items:center;">
-        <li><button class="close-menu" style="display:none; color:#fff;">✕</button></li>
-
-        <li><a style=" background: #272626;
-          border:0; color:#fff; border-radius:8px; font-weight:bold; font-size:xx-small" href="index.php">Home</a></li> 
-
-        <li><a style=" background: #272626;
-          border:0; color:#fff; border-radius:8px; font-weight:bold; font-size:xx-small" href="#services">Our Services</a></li> 
-
-        <li><a style="background: #272626;
-          border:0; color:#fff; border-radius:8px; font-weight:bold; font-size:xx-small" href="#about">About Us</a></li> 
-
-        <li><a style="background: #272626;
-          border:0; color:#fff; border-radius:8px; font-weight:bold; font-size:xx-small" href="#galleryGrid">Our Events</a></li> 
-
-        <li><a style="background: #272626;
-          border:0; color:#fff; border-radius:8px; font-weight:bold; font-size:xx-small" href="#contact">Contact</a></li>
-        
-        <div class="snow"></div>
-      </ul>
-    </nav>
+</nav>
 
 
+<!-- HERO CONTENT -->
 
-     <h1 style="
-      font-family: 'Cinzel Decorative', serif;
-  color:#bebcbc;
-  font-weight: bold;
+<div class="hero-content">
+
+<h1 style="
+font-family:'Times New Roman', Times, serif;
+color:#bebcbc;
+font-weight:bold;
+">WELCOME TO CARAVAN</h1>
+
+<p class="subtitle" style="
+font-family:'Times New Roman', Times, serif;
+color:#bebcbc;
+font-weight:300;
 ">
-  Welcome to Caravan
-</h1>
+Event Management Company
+</p>
 
-      <p style="
-  font-family: 'Times New Roman', Times, serif;
-  color:#bebcbc;
-  font-weight:300;
-">Event Management Company</p>
-    </div>
+<a class="email" href="mailto:contact@caravaneventmanagement.com"
+style="
+display:inline-flex;
+align-items:center;
+justify-content:center;
+color:#bebcbc;
+text-decoration:none;
+font-size:calc(14px + 0.15vw);
+margin-right:10px;
+">
+<i class="fas fa-envelope"></i>&nbsp; contact@caravaneventmanagement.com
+</a>
 
-    <br><br><br><br><br><br>
+<a href="tel:+917603059715" class="call"
+style="
+display:inline-flex;
+align-items:center;
+justify-content:center;
+color:#bebcbc;
+text-decoration:none;
+font-size:calc(14px + 0.15vw);
+">
+<i class="fas fa-phone"></i>&nbsp; +91 76030 59715
+</a>
 
-    <!-- Buttons below text -->
-    <div
-  style="
-    display:flex;
-    flex-wrap:wrap;
-    gap:10px;
-    justify-content:center;
-    align-items:center;
-    padding:12px;
-    box-sizing:border-box;
-    width:100%;
-    max-width:980px;
-    margin:18px auto;
-  "
->
-  <a class="email" href="mailto:contact@caravaneventmanagement.com" role="button"
-     style="
-       display:inline-flex;
-       align-items:center;
-       justify-content:center;
-       color:#bebcbc;
-       text-decoration:none;
-       font-size:calc(14px + 0.15vw);
-       line-height:1;
-       white-space:nowrap;
-       border-radius:6px;
-       padding:3px 3px;
-       transition:all 0.3s ease;
-     "
-  > <i class="fas fa-envelope"></i>&nbsp; contact@caravaneventmanagement.com</a>
-
-  <a href="tel:+917603059715" class="call" role="button"
-     style="
-       display:inline-flex;
-       align-items:center;
-       justify-content:center;
-       color:#bebcbc;
-       text-decoration:none;
-       font-size:calc(14px + 0.15vw);
-       line-height:1;
-       white-space:nowrap;
-       border-radius:6px;
-       padding:3px 3px;
-       transition:all 0.3s ease;
-     "
-  ><i class="fas fa-phone"></i>&nbsp; +91 76030 59715 </a>
-
-  
 </div>
-  </div>
+
 </section>
 
 
@@ -246,6 +431,24 @@ $tracker = new VisitTracker(DB_HOST, DB_USER, DB_PASS, DB_NAME);
   <div class="gallery-container-second">
   <div class="gallery-second">
 
+    <a href="../caravan_promo/influencer.html" target="_blank" style="display:inline-block; text-align:center; text-decoration:none; color:#b6b1b0;">
+  <img src="images/influencer.jpg" alt="Gallery 1" 
+       style="width:150px; height:150px; border-radius:50%; object-fit:cover; display:block; margin:auto;">
+  <span style="display:block; margin-top:8px; font-family:Georgia; font-size:20px;">Influencer Marketing</span>
+</a>
+
+  <a href="../caravan_promo/product.html" target="_blank" style="display:inline-block; text-align:center; text-decoration:none; color:#b6b1b0;">
+  <img src="images/product.jpg" alt="Gallery 1" 
+       style="width:150px; height:150px; border-radius:50%; object-fit:cover; display:block; margin:auto;">
+  <span style="display:block; margin-top:8px; font-family:Georgia; font-size:20px;">Product Marketing</span>
+</a>
+
+  <a href="../caravan_promo/advertise.html" target="_blank" style="display:inline-block; text-align:center; text-decoration:none; color:#b6b1b0;">
+  <img src="images/ad.jpg" alt="Gallery 1" 
+       style="width:150px; height:150px; border-radius:50%; object-fit:cover; display:block; margin:auto;">
+  <span style="display:block; margin-top:8px; font-family:Georgia; font-size:20px;">AD Shoot Service</span>
+</a>
+
     <a href="category1.html" target="_blank" style="display:inline-block; text-align:center; text-decoration:none; color:#b6b1b0;">
   <img src="images/desire.jpg" alt="Gallery 1" 
        style="width:150px; height:150px; border-radius:50%; object-fit:cover; display:block; margin:auto;">
@@ -259,26 +462,28 @@ $tracker = new VisitTracker(DB_HOST, DB_USER, DB_PASS, DB_NAME);
   <span style="display:block; margin-top:8px; font-family:Georgia; font-size:20px;">Corporate & Activation</span>
 </a>
 
- <a href="#" target="_blank" style="display:inline-block; text-align:center; text-decoration:none; color:#b6b1b0;">
+ <a href="category5.html" target="_blank" style="display:inline-block; text-align:center; text-decoration:none; color:#b6b1b0;">
   <img src="images/8.jpg" alt="Gallery 1" 
        style="width:150px; height:150px; border-radius:50%; object-fit:cover; display:block; margin:auto;">
   <span style="display:block; margin-top:8px; font-family:Georgia; font-size:20px;">Carnivals </span>
 </a>
 
-	    <a href="#" target="_blank" style="display:inline-block; text-align:center; text-decoration:none; color:#b6b1b0;">
+<!-- 
+   <a href="#" target="_blank" style="display:inline-block; text-align:center; text-decoration:none; color:#b6b1b0;">
   <img src="images/7.jpg" alt="Gallery 1" 
        style="width:150px; height:150px; border-radius:50%; object-fit:cover; display:block; margin:auto;">
   <span style="display:block; margin-top:8px; font-family:Georgia; font-size:20px;">Moments</span>
 </a>
+-->
 
 
- <a href="#" target="_blank" style="display:inline-block; text-align:center; text-decoration:none; color:#b6b1b0;">
+ <a href="category3.html" target="_blank" style="display:inline-block; text-align:center; text-decoration:none; color:#b6b1b0;">
   <img src="images/moments.jpg" alt="Gallery 1" 
        style="width:150px; height:150px; border-radius:50%; object-fit:cover; display:block; margin:auto;">
   <span style="display:block; margin-top:8px; font-family:Georgia; font-size:20px;">Manpower & Facility</span>
 </a>
 
-<a href="#" target="_blank" style="display:inline-block; text-align:center; text-decoration:none; color:#b6b1b0;">
+<a href="category4.html" target="_blank" style="display:inline-block; text-align:center; text-decoration:none; color:#b6b1b0;">
   <img src="images/9.jpg" alt="Gallery 1" 
        style="width:150px; height:150px; border-radius:50%; object-fit:cover; display:block; margin:auto;">
   <span style="display:block; margin-top:8px; font-family:Georgia; font-size:20px;">Entertainments </span>
@@ -302,6 +507,59 @@ $tracker = new VisitTracker(DB_HOST, DB_USER, DB_PASS, DB_NAME);
     margin:18px auto;
   "
 >
+
+<a href="../caravan_promo/influencer.html" role="button"
+     style="
+       display:inline-flex;
+       align-items:center;
+       justify-content:center;
+       color:#b6b1b0;
+       text-decoration:none;
+       font-size:calc(14px + 0.15vw);
+       line-height:1;
+       white-space:nowrap;
+       border:1px solid #fff;
+       border-radius:6px;
+       padding:3px 3px;
+       transition:all 0.3s ease;
+     "
+  >Influencer Marketing</a>
+
+  <a href="../caravan_promo/product.html" role="button"
+     style="
+       display:inline-flex;
+       align-items:center;
+       justify-content:center;
+       color:#b6b1b0;
+       text-decoration:none;
+       font-size:calc(14px + 0.15vw);
+       line-height:1;
+       white-space:nowrap;
+       border:1px solid #fff;
+       border-radius:6px;
+       padding:3px 3px;
+       transition:all 0.3s ease;
+     "
+  >Product Marketing</a>
+
+  <a href="../caravan_promo/advertise.html" role="button"
+     style="
+       display:inline-flex;
+       align-items:center;
+       justify-content:center;
+       color:#b6b1b0;
+       text-decoration:none;
+       font-size:calc(14px + 0.15vw);
+       line-height:1;
+       white-space:nowrap;
+       border:1px solid #fff;
+       border-radius:6px;
+       padding:3px 3px;
+       transition:all 0.3s ease;
+     "
+  >AD Shoot Service</a>
+
+
   <a href="category1.html" role="button"
      style="
        display:inline-flex;
@@ -336,7 +594,7 @@ $tracker = new VisitTracker(DB_HOST, DB_USER, DB_PASS, DB_NAME);
      "
   >Corporate & Activation</a>
 
-  <a href="#" role="button"
+  <a href="category5.html" role="button"
      style="
        display:inline-flex;
        align-items:center;
@@ -353,6 +611,7 @@ $tracker = new VisitTracker(DB_HOST, DB_USER, DB_PASS, DB_NAME);
      "
   >Carnivals</a>
 
+<!--
   <a href="#" role="button"
      style="
        display:inline-flex;
@@ -368,9 +627,10 @@ $tracker = new VisitTracker(DB_HOST, DB_USER, DB_PASS, DB_NAME);
        padding:3px 3px;
        transition:all 0.3s ease;
      "
-  >Moments</a>
+  >Moments</a>  
+-->
 
-  <a href="#" role="button"
+  <a href="category3.html" role="button"
      style="
        display:inline-flex;
        align-items:center;
@@ -387,7 +647,7 @@ $tracker = new VisitTracker(DB_HOST, DB_USER, DB_PASS, DB_NAME);
      "
   >Manpower & Facility</a>
 
-  <a href="#" role="button"
+  <a href="category4.html" role="button"
      style="
        display:inline-flex;
        align-items:center;
@@ -481,24 +741,7 @@ $tracker = new VisitTracker(DB_HOST, DB_USER, DB_PASS, DB_NAME);
     We are an event management company dedicated to creating memorable experiences. 
     From concept to cleanup — <span style="color: #9b9590;" > we handle it all. </span>
 
-  <a class="aboutus-btn" href="#" aria-label="View more about us" 
-   style="margin-top:10px;
-          padding:6px 10px;
-          background:#313131;
-          border:none;
-          border-radius:8px;
-          color:#fff;
-          font-weight:bold;
-          cursor:pointer;
-          font-size:0.8rem;
-          text-decoration:none;
-          outline:none;
-          -webkit-tap-highlight-color:transparent;
-          transition:all 0.3s ease;"
-   onmouseover="this.style.background='#444';"
-   onmouseout="this.style.background='#313131';">
-  View More
-</a>
+ 
 
   </p>
 </div>
@@ -598,15 +841,17 @@ Stay tuned — exciting events are on the horizon!
 
                     -->
 
+
+
 <a href="#" target="_blank" class="gallery-link">
     <div class="gallery-item animate-left" data-category="carnival">
         <img src="https://i.ibb.co/SD4qN4xS/IMG-20260211-WA0045.jpg" alt="Winter Carnival">
     </div>
 </a>
-
-<a href="#" target="_blank" class="gallery-link">
-    <div class="gallery-item animate-left" data-category="carnival">
-        <img src="https://i.ibb.co/9kqRBGr0/IMG-20260211-WA0044.jpg" alt="Winter Carnival">
+		 
+		 <a href="#" target="_blank" class="gallery-link">
+    <div class="gallery-item animate-right" data-category="carnival">
+        <img src="https://i.ibb.co/R40cy4f2/IMG-20251211-WA0002.jpg" alt="Winter Carnival">
     </div>
 </a>
 
@@ -660,17 +905,8 @@ Stay tuned — exciting events are on the horizon!
               
                 <!-- Hidden Items -->
 
-                <div class="gallery-item animate-bottom" style="display:none;" data-category="workshop">
-                    <img src="https://i.ibb.co/R40cy4f2/IMG-20251211-WA0002.jpg" alt="Workshop">
-                    <div class="gallery-overlay">
-                        <div class="overlay-header">Caravan Winter Carnival</div>
-                       
-                    </div>
-                </div>
 
-
-
-                   <div class="gallery-item animate-left" style="display:none;" data-category="carnival">
+                   <div class="gallery-item animate-diagonal-tl" style="display:none;" data-category="carnival">
                     <img src="https://i.ibb.co/wZJfSWyK/IMG-20251101-WA0005.jpg" alt="Winter Carnival">
                     <div class="gallery-overlay">
                         <div class="overlay-header">Caravan Pujo Pop-up 2025</div>                  
@@ -683,7 +919,7 @@ Stay tuned — exciting events are on the horizon!
                     </div>
                 </div>
                 
-                 <div class="gallery-item animate-top" style="display:none;" data-category="carnival">
+                 <div class="gallery-item animate-left" style="display:none;" data-category="carnival">
                     <img src="https://i.ibb.co/YTcDhfQW/IMG-20251101-WA0004.jpg" alt="Rain Carnival">
                     <div class="gallery-overlay">
                         <div class="overlay-header">Caravan Kolkata Carnival</div>
@@ -714,7 +950,7 @@ Stay tuned — exciting events are on the horizon!
 
             </div>
 
-            <button class="load-btn" id="loadBtn">Load More</button> 
+            <button class="load-btn" id="loadBtn">Load Past Events</button> 
 
 
 
@@ -722,24 +958,7 @@ Stay tuned — exciting events are on the horizon!
   <p class="aboutus-small" style="padding-left: 3%; padding-right: 3%; display: inline; font-size: 16px; color: #e0d6d6;">
   We craft unforgettable events — <span style="color: #9b9590;" > from intimate gatherings to large-scale celebrations. Professional, detail-driven, and creative. </span>
    
-  <a class="aboutus-btn" href="#" aria-label="View more about us" 
-   style="margin-top:10px;
-          padding:6px 10px;
-          background:#313131;
-          border:none;
-          border-radius:8px;
-          color:#fff;
-          font-weight:bold;
-          cursor:pointer;
-          font-size:0.8rem;
-          text-decoration:none;
-          outline:none;
-          -webkit-tap-highlight-color:transparent;
-          transition:all 0.3s ease;"
-   onmouseover="this.style.background='#444';"
-   onmouseout="this.style.background='#313131';">
-  View More
-</a>
+  
 
   </p>
 </div>
@@ -794,17 +1013,34 @@ Stay tuned — exciting events are on the horizon!
       <div class="social-channels">
         <h3 style="color: #9b9696;" >Connect with us</h3>
         <div class="social-icons">
-          <a href="https://www.facebook.com/caravan.art.fashion" style="text-decoration: none;" target="_blank" class="facebook"><i class="fab fa-facebook-f"></i></a>
-          <a href="https://www.instagram.com/caravan.art.fashion" style="text-decoration: none;" target="_blank" class="instagram">
-          <i class="fab fa-instagram"></i>
-          </a>
+        
+			<a href="https://www.facebook.com/caravan.art.fashion" target="_blank"
+style="display:inline-block;width:50px;height:50px;line-height:50px;text-align:center;background:#1877f2;color:#fff;border-radius:50%;margin-right:10px;font-size:20px;text-decoration:none;">
+<i class="fab fa-facebook-f"></i>
+</a>
+
+<a href="https://www.instagram.com/caravan.art.fashion" target="_blank"
+style="display:inline-block;width:50px;height:50px;line-height:50px;text-align:center;background:#e4405f;color:#fff;border-radius:50%;margin-right:10px;font-size:20px;text-decoration:none;">
+<i class="fab fa-instagram"></i>
+</a>
+
+<a href="https://wa.me/7603059715" target="_blank"
+style="display:inline-block;width:50px;height:50px;line-height:50px;text-align:center;background:#25D366;color:#fff;border-radius:50%;margin-right:10px;font-size:20px;text-decoration:none;">
+<i class="fab fa-whatsapp"></i>
+</a>
+
+<a href="mailto:contact@caravaneventmanagement.com" target="_blank"
+style="display:inline-block;width:50px;height:50px;line-height:50px;text-align:center;background:#d44638;color:#fff;border-radius:50%;margin-right:10px;font-size:20px;text-decoration:none;">
+<i class="fas fa-envelope"></i>
+</a>
+			
         </div>
       </div>
 
     <div class="service-list">
     <h3 style="color: #9b9696;" >Quick Links</h3>
     <ul>
-      <li>
+      <!--<li>
         <div class="main-link"><span><i class="fas fa-check-circle"></i>Caravan Desire</span><i class="fas fa-chevron-right arrow"></i></div>
         <ul class="sub-links">
           <li><a href="#">Birthday Party</a></li>
@@ -899,8 +1135,8 @@ Stay tuned — exciting events are on the horizon!
           <li><a href="#">Entertainment 9</a></li>
           <li><a href="#">Entertainment 10</a></li>
         </ul>
-      </li>
-<br>
+      </li> -->
+
        <li><a href="#services"  style="text-decoration: none;">
         <div style="color: #a7a5a5;" class="main-link"><span><i class="fas fa-check-circle"></i> Our Services </span></div>
       </a></li>
@@ -966,7 +1202,7 @@ Stay tuned — exciting events are on the horizon!
     color: #999;
     letter-spacing: 0.5px;
   ">
-   <a style="color: #999;" href="https://comjoyinfo.co.in/sumit/" target="_blank" > <i class="fas fa-code"></i> Creator Hub </a>  &nbsp; | &nbsp;
+   <a style="color: #999;" href="https://comjoyinfo.co.in/sumit/" target="_blank" > <i class="fas fa-code"></i> Creator Hub </a>  &nbsp; &nbsp;
   
     <br> 2025-2026 Caravan Event Management
   </p>
@@ -980,23 +1216,7 @@ Stay tuned — exciting events are on the horizon!
     <img class="popup-img" src="" alt="Full Image">
 </div>
 
-<!-- Sticky Contact Icons -->
-<div class="sticky-icons" >
-  <a href="https://wa.me/7603059715" style="color:#17772c; text-decoration: none; " target="_blank" title="Chat on WhatsApp">
-    <i class="fab fa-whatsapp"></i>
-  </a>
-  <a href="tel:+917603059715" class="call" style="color:#3b5998; text-decoration: none; " title="Call Us">
-    <i class="fas fa-phone"></i>
-  </a>
-<a href="mailto:contact@caravaneventmanagement.com"
-   class="email"
-   title="Email Us"
-   style="color:#d44638; text-decoration:none;">
-  <i class="fas fa-envelope"></i>
-</a>
 
-
-</div>
 
 </main>
 
@@ -1157,32 +1377,6 @@ galleryContainer.addEventListener('touchmove', (e) => {
   </script>
 
 
-<script defer>
-document.addEventListener('DOMContentLoaded', () => {
-  const toggleBtn = document.querySelector('.nav-toggle');
-  const closeBtn = document.querySelector('.close-menu');
-  const menu = document.querySelector('.nav-links');
-
-  // open menu
-  toggleBtn.addEventListener('click', () => {
-    menu.classList.add('nav-open');
-  });
-
-  // close menu
-  closeBtn.addEventListener('click', () => {
-    menu.classList.remove('nav-open');
-  });
-
-  // close menu when clicking outside
-  document.addEventListener('click', (e) => {
-    if (!menu.contains(e.target) && !toggleBtn.contains(e.target)) {
-      menu.classList.remove('nav-open');
-    }
-  });
-});
-</script>
-
-
 
 
     <script>
@@ -1291,6 +1485,20 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 </script>
 
+
+<script>
+
+function toggleMenu(){
+
+let menu = document.getElementById("navMenu");
+let burger = document.getElementById("hamburger");
+
+menu.classList.toggle("active");
+burger.classList.toggle("active");
+
+}
+
+</script>
 
 </body>
 </html>
